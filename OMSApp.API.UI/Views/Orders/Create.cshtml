@@ -1,0 +1,46 @@
+﻿@using OMSApp.API.BLL.Dtos
+@model CreateOrderDto
+@{
+    ViewData["Title"] = "Yeni sifariş";
+    var products = ViewBag.Products as IEnumerable<ProductDto> ?? Enumerable.Empty<ProductDto>();
+}
+
+<h2>Yeni sifariş</h2>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-controller="Orders" asp-action="Create" method="post" id="orderForm">
+    <table class="table" id="itemsTable">
+        <thead>
+            <tr>
+                <th>Məhsul</th>
+                <th>Qiymət</th>
+                <th>Stok</th>
+                <th>Miqdar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int i = 0;
+            }
+            @foreach (var p in products)
+            {
+                <tr>
+                    <td>
+                        @p.Name
+                        <input type="hidden" name="Items[@i].ProductId" value="@p.Id" />
+                    </td>
+                    <td>@p.Price.ToString("0.00") ₼</td>
+                 
+                    <td style="width: 120px;">
+                        <input type="number" name="Items[@i].Quantity" class="form-control"  />
+                    </td>
+                </tr>
+                i++;
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Sifarişi təsdiqlə</button>
+    <a asp-controller="Orders" asp-action="Index" class="btn btn-secondary">Ləğv et</a>
+</form>

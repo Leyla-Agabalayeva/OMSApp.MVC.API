@@ -1,0 +1,27 @@
+﻿@model IEnumerable<OMSApp.API.BLL.Dtos.ProductDto>
+@{
+    ViewData["Title"] = "Məhsullar";
+}
+
+<h2>Məhsullar</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Qiymət</th>
+            <th>Stok</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Price.ToString("0.00") ₼</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Orders" asp-action="Create" class="btn btn-primary">Yeni sifariş yarat</a>
